@@ -24,9 +24,8 @@ class Settings(BaseSettings):
     log_dir: str = "logs"
     log_file: str = "app.log"
     api_prefix: str = "/api/v1"
-    redis_url: str = "redis://localhost:6379/0"
-    celery_broker_url: str = "redis://localhost:6379/0"
-    celery_result_backend: str = "redis://localhost:6379/0"
+    celery_broker_url: str = "sqla+sqlite:///celery_broker.sqlite"
+    celery_result_backend: str = "db+sqlite:///celery_results.sqlite"
 
     @property
     def log_path(self) -> Path:

@@ -3,6 +3,7 @@ from app.celery_worker.worker import celery_app
 from app.core.database import SessionLocal
 from app.article.models import Article
 from app.article.helper import articles
+from app.article.enums import ArticleStatus
 
 @celery_app.task(bind=True, max_retries=3)
 def classify_article(self, article_id: int):

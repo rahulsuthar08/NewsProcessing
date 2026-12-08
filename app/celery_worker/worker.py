@@ -7,6 +7,7 @@ celery_app = Celery(
     "worker",
     broker=settings.celery_broker_url,
     backend=settings.celery_result_backend,
+    include=["app.celery_worker.tasks"]
 )
 
 # Configure task serialization and result expiration

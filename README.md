@@ -14,7 +14,7 @@ This project exposes a small REST API for the news processing pipeline:
 Key design choices:
 
 - **Clean → validate → persist** for create requests
-- **Unique `url`** enforced at both API and database levels
+- **Unique** `url` enforced at both API and database levels
 - **Enum status**: `Pending`, `Processing`, `Completed`, `Failed`
 - **Centralized exception handling** with JSON error bodies and `error_code`
 - **File + console logging** under `logs/app.log`
@@ -184,7 +184,7 @@ Base path: `/api/v1`
 GET /health
 ```
 
-**Response `200`**
+**Response** `200`
 
 ```json
 { "status": "ok" }
@@ -233,7 +233,7 @@ curl -X POST "http://127.0.0.1:8000/api/v1/articles" \
   }'
 ```
 
-**Response `201 Created`**
+**Response** `201 Created`
 
 ```json
 {
@@ -284,7 +284,7 @@ curl "http://127.0.0.1:8000/api/v1/articles?status=PENDING&page=1&page_size=20"
 curl "http://127.0.0.1:8000/api/v1/articles?company_name=acme%20corp"
 ```
 
-**Response `200 OK`**
+**Response** `200 OK`
 
 ```json
 {
@@ -394,6 +394,9 @@ uvicorn app.main:app --reload --port 8080
 
 # Health check
 curl http://127.0.0.1:8000/health
+
+# Run Celery in separate terminal :
+python -m celery -A app.celery_worker.worker worker --loglevel=info --pool=solo
 ```
 
 ---
