@@ -1,0 +1,49 @@
+Build a FastAPI boilerplate code with API Implementation For the News processing and Classification Project. 
+Understand the data model, review the edge cases and error handling cases .
+
+Here is the data model:
+
+id, company_name, url, title, content, summary, status (Should be enum field support the status like Pending, Processing, Completed and Failed), summary, created_at. 
+
+The url should be unique and should have constraints on API level and database level.
+
+The core requirement is to develop two endpoints:
+1. POST: to create an article. Data should be validated after cleaned values.
+2. GET: Get List of Articles with serialized data. Additionally there should be query filter based on status (enums should be incase-sensitive) and company_name (incase-sensitive) lookups. The GET API should be able to handle Pagination.
+
+Need to return appropriate status code so that later API integration can be easier and correctly handled.
+
+Tech Stack we need to use for the implementation is:
+- FastAPI for API Development
+- SQLAlchemy for ORM query. 
+- Use SQLite as database
+
+The code should be able to deal python error handling, any exception with logging into a File to trace the issue.
+
+Also Add the .gitignore file and add files and folder to ignore.
+
+The folder structure should be:
+
+news_processing_project
+-> .venv
+-> .env
+-> .gitignore
+-> requirements.txt
+-> app 
+     -> __init__.py
+     -> main.py
+     -> article
+          -> __init__.py
+          -> models.py
+          -> schemas.py
+          -> router.py
+          -> service.py
+           -> enums.py
+     -> core
+          -> config.py
+           -> logger.py
+           -> exceptions.py
+            -> database.py
+
+
+Create a ReadMe file contains the complete documentation with commands and overview
