@@ -25,9 +25,7 @@ def create_article(db: Session, article_in: ArticleCreate) -> Article:
         company_name=article_in.company_name,
         url=article_in.url,
         title=article_in.title,
-        content=article_in.content,
-        summary=article_in.summary,
-        status=article_in.status,
+        content=article_in.content
     )
     db.add(article)
 

@@ -9,6 +9,7 @@ from app.article.service import create_article, list_articles
 from app.core.database import get_db
 from app.core.exceptions import InvalidQueryParameterError
 from app.core.logger import get_logger
+from app.celery_worker.tasks import classify_article
 
 logger = get_logger("article.router")
 
@@ -108,3 +109,9 @@ def list_articles_endpoint(
         page=page,
         page_size=page_size,
     )
+
+
+@router.post("/{id}/process")
+def enqueue_article_processing(id: int):
+    task = classify_article.delay(id)
+    return {"message": "Task queued", "task_id": task.id}

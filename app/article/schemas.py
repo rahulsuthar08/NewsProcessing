@@ -44,8 +44,6 @@ class ArticleCreate(BaseModel):
     url: Annotated[str, Field(min_length=1, max_length=2048)]
     title: Annotated[str, Field(min_length=1, max_length=500)]
     content: Annotated[str, Field(min_length=1)]
-    summary: str | None = None
-    status: ArticleStatus = ArticleStatus.PENDING
 
     @field_validator("company_name", "title", "content", mode="before")
     @classmethod
@@ -56,22 +54,6 @@ class ArticleCreate(BaseModel):
     @classmethod
     def clean_and_normalize_url(cls, value: object) -> str:
         return _clean_url(value)
-
-    @field_validator("summary", mode="before")
-    @classmethod
-    def clean_optional_summary(cls, value: object) -> str | None:
-        return _clean_optional_string(value)
-
-    @field_validator("status", mode="before")
-    @classmethod
-    def normalize_status(cls, value: object) -> ArticleStatus | object:
-        if value is None:
-            return ArticleStatus.PENDING
-        if isinstance(value, ArticleStatus):
-            return value
-        if isinstance(value, str):
-            return ArticleStatus.from_str(value)
-        return value
 
     @model_validator(mode="after")
     def ensure_cleaned_values(self) -> "ArticleCreate":
@@ -98,6 +80,7 @@ class ArticleResponse(BaseModel):
     title: str
     content: str
     summary: str | None
+    category: str | None
     status: ArticleStatus
     created_at: datetime
 

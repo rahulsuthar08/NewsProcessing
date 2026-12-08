@@ -21,10 +21,9 @@ class Article(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True, autoincrement=True)
     company_name: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
-    url: Mapped[str] = mapped_column(String(2048), nullable=False, unique=True, index=True)
     title: Mapped[str] = mapped_column(String(500), nullable=False)
+    url: Mapped[str] = mapped_column(String(2048), nullable=False, unique=True, index=True)
     content: Mapped[str] = mapped_column(Text, nullable=False)
-    summary: Mapped[str | None] = mapped_column(Text, nullable=True)
     status: Mapped[ArticleStatus] = mapped_column(
         Enum(
             ArticleStatus,
@@ -36,6 +35,8 @@ class Article(Base):
         default=ArticleStatus.PENDING,
         index=True,
     )
+    summary: Mapped[str | None] = mapped_column(Text, nullable=True)
+    category: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         nullable=False,
